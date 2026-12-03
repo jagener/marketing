@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네이버 인플루언서 반려 분석</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a one-page audit memo for the clinic's director, conclusion first
+   IDEA an audit report: finding, the evidence chart, causes, then the fix list
+   PICTURE dot strip of every recent video's views, general-health vs procedure topics, medians marked
+   COLOUR white ground, ink #101418, one warm yellow slab behind the key figure, slate for the quiet series
+   TYPE IBM Plex Sans KR 700 for titles and figures, 400 for text
+   LAYOUT title and conclusion across the top, ruled figure row, full-width chart; tables below; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6670,#9aa6b1);--rule:light-dark(#d9dee3,#2c343c);--slate:light-dark(#9aa6b1,#5f6d79);--yel:#ffd84a;--yink:#101418;--soft:light-dark(#f4f6f8,#161c22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.meta{color:var(--mute);font-size:14px;margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;letter-spacing:-.02em;margin:0 0 18px;font-weight:700;text-wrap:balance}
+.lede{font-size:17px;max-width:46em;margin:0}
+.lede b{font-weight:700}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:30px 0 0}
+.fg{padding:16px 18px 16px 0}
+.fg+.fg{padding-left:18px;border-left:1px solid var(--rule)}
+.fg .n{display:block;font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.fg .l{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.fg.key{background:var(--yel);color:var(--yink);padding-left:18px}
+.fg.key .l{color:#3a3f45}
+h2{font-size:22px;line-height:1.3;letter-spacing:-.01em;margin:52px 0 6px;font-weight:700}
+.sub{color:var(--mute);font-size:15px;margin:0 0 18px}
+.fig{position:relative;height:250px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font-family:inherit;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 12px 8px 0}
+td{vertical-align:top;border-bottom:1px solid var(--rule);padding:12px 12px 12px 0}
+td:first-child{font-weight:700;white-space:nowrap;padding-right:20px}
+.causes td:first-child{width:11em}
+.fix td:nth-child(2){color:var(--mute)}
+.num{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;margin-right:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:2px solid var(--ink)}
+.st{padding:16px 18px 16px 0}
+.st+.st{border-left:1px solid var(--rule);padding-left:18px}
+.st .d{font-weight:700;font-size:18px;white-space:nowrap}
+.st p{margin:4px 0 0;font-size:15px}
+.ref{margin-top:52px;padding:18px 20px;background:var(--soft);font-size:14px;color:var(--mute)}
+.ref p{margin:0 0 6px}
+.ref p:last-child{margin:0}
+.ref b{color:var(--ink);font-weight:600}
+@media(max-width:600px){
+.fg+.fg,.st+.st{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+.fg.key{padding-left:14px}
+table{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}
+.stack td{border:0;padding:3px 0;white-space:normal}
+.stack td:first-child{font-size:16px;padding-bottom:6px}
+.stack td:not(:first-child)::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="meta">마케팅 보고 · 2026.12.03 · 대상: 유튜브 '신동진의 줄기신닥터신', 블로그 sc301guide</p>
+<h1>네이버 인플루언서 반려 원인 분석</h1>
+<p class="lede">블로그와 유튜브로 두 번 지원했고, 두 번 모두 <b>"콘텐츠와 주제의 연관성 및 채널의 활동성"</b> 사유로 반려됐습니다. 채널 규모보다는 <b>병원 홍보 채널로 보이는 성격</b>과 <b>지원 분야와 콘텐츠의 불일치</b>가 핵심 원인으로 판단됩니다. <b>원장 개인 채널 + 생활건강 분야</b>로 정비한 뒤 2027년 2월 22일 이후 재지원을 제안드립니다.</p>
+
+<div class="figs">
+<div class="fg"><span class="n">2회 반려</span><span class="l">블로그·유튜브 모두 같은 사유</span></div>
+<div class="fg"><span class="n">0</span><span class="l">최근 영상 50개의 공개 좋아요·댓글 (숨김·차단)</span></div>
+<div class="fg key"><span class="n" id="ratio">약 5배</span><span class="l">일반 건강 주제 조회수 (시술 주제 대비, 중앙값)</span></div>
+<div class="fg"><span class="n">2027.02.22~</span><span class="l">재지원 가능 시점 (2회 지원 후 90일)</span></div>
+</div>
+
+<h2>일반 건강 주제가 시술 설명보다 훨씬 많이 봅니다</h2>
+<p class="sub">최근 유튜브 영상 49개의 조회수. 점 하나가 영상 하나, 굵은 선이 중앙값입니다.</p>
+<div class="fig" id="fig" role="img" aria-label="일반 건강·몸 고민 영상 16개의 조회수 중앙값은 1,003회, 시술·수술 설명 영상 33개의 중앙값은 209회"><svg id="chart"></svg></div>
+<p class="note">상위 영상 예: 출산 후 가슴 변화 1,343회 · 40대 다이어트 1,290회 · 항노화 영양 990회 / 하위 영상 예: 가슴성형 트렌드 61회 · 상담 시 원하는 사이즈 80회</p>
+
+<h2>반려 원인 3가지</h2>
+<p class="sub">네이버 반려 문구는 정해진 양식이라 세부 사유는 공개되지 않습니다. 아래는 채널 데이터를 근거로 한 추정입니다.</p>
+<table class="causes stack">
+<thead><tr><th>원인</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td><span class="num">1</span>분야 불일치</td><td data-l="근거">지원한 리빙은 인테리어·살림, 뷰티는 화장품·메이크업 중심입니다. 채널 콘텐츠는 가슴 지방이식·지방흡입 등 의료 시술 안내라 어느 분야에도 맞지 않습니다. 네이버 분야 목록에 '라이프'는 없습니다.</td></tr>
+<tr><td><span class="num">2</span>병원 공식 채널로 인식</td><td data-l="근거">블로그명이 'SC301의원 | 환자 상황별 시술 가이드'이고, 모든 글이 감수·면허번호 문구로 시작하며, 약관 공지도 있습니다. 유튜브 소개글과 태그도 SC301·강남성형외과 중심입니다. 인플루언서는 개인 창작자 대상 제도입니다.</td></tr>
+<tr><td><span class="num">3</span>활동성 지표 부재</td><td data-l="근거">최근 영상 50개 모두 좋아요 숨김·댓글 차단이라 소통 지표가 0입니다. 업로드 공백이 두 번 있었고(4/21~6/8 약 7주, 9/11~10/16 약 5주), 영상 50개 중 42개가 1분 미만 쇼츠입니다.</td></tr>
+</tbody>
+</table>
+
+<h2>개선안</h2>
+<table class="fix stack">
+<thead><tr><th>항목</th><th>현재</th><th>변경안</th></tr></thead>
+<tbody>
+<tr><td>신청 채널</td><td data-l="현재">병원 블로그, 병원 홍보형 유튜브</td><td data-l="변경안">신동진 원장 개인 채널로 신청. 의원명·예약 안내·공지 제외</td></tr>
+<tr><td>지원 분야</td><td data-l="현재">리빙, 뷰티</td><td data-l="변경안">생활건강 우선 검토</td></tr>
+<tr><td>콘텐츠 비중</td><td data-l="현재">시술 설명 위주 (49개 중 33개)</td><td data-l="변경안">노화·호르몬·여성 건강·다이어트 비중 확대</td></tr>
+<tr><td>소통</td><td data-l="현재">좋아요 숨김, 댓글 차단</td><td data-l="변경안">좋아요 공개. 댓글은 의료광고 리스크 검토 후 일부 영상부터 허용</td></tr>
+<tr><td>업로드</td><td data-l="현재">5~7주 공백 발생, 쇼츠 위주</td><td data-l="변경안">주 3회 이상 공백 없이 운영, 3~8분 일반 영상 병행</td></tr>
+<tr><td>병원 블로그</td><td data-l="현재">인플루언서 신청에 사용</td><td data-l="변경안">병원 공식 채널로 유지하고 신청 대상에서 제외</td></tr>
+</tbody>
+</table>
+
+<h2>일정</h2>
+<div class="steps">
+<div class="st"><span class="d">~ 2027.02.21</span><p>채널 정비: 개인 채널 전환, 분야 맞춤 콘텐츠 축적, 좋아요·댓글 공개, 업로드 공백 없이 운영</p></div>
+<div class="st"><span class="d">2027.02.22 ~</span><p>생활건강 분야로 재지원 (2회 이상 지원 시 마지막 지원 후 90일 경과 필요)</p></div>
+</div>
+
+<div class="ref">
+<p><b>한계</b> 같은 분야(성형·피부 전문의)에서 인플루언서로 선정된 사례는 이번 조사에서 확인하지 못했습니다. 네이버 검색 '인플루언서' 탭에서 지방이식·가슴성형·안티에이징을 검색해 추가로 확인할 예정입니다.</p>
+<p><b>데이터 기준</b> 2026.12.02 수집. 유튜브 최근 업로드 50개(차트는 당일 업로드 1개 제외 49개), 블로그 최근 글 50개.</p>
+</div>
+</main>
+<script>
+{
+const gen=[1343,1290,1281,1274,1231,1133,1041,1011,995,990,722,467,339,182,111,76];
+const proc=[1371,1244,1201,1182,1001,986,963,763,715,584,524,494,383,263,225,217,209,180,150,147,141,127,126,124,119,118,98,97,94,80,61,25,15];
+const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const rows=[{name:'일반 건강·몸 고민',short:'일반 건강',d:gen,c:'var(--ink)'},{name:'시술·수술 설명',short:'시술 설명',d:proc,c:'var(--slate)'}];
+rows.forEach(r=>r.m=med(r.d));
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const svg=document.getElementById('chart');
+const draw=()=>{
+const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+const narrow=W<520,L=4,R=narrow?8:16,T=8,B=30,max=1400;
+const x=v=>L+(W-L-R)*v/max;
+const band=(H-T-B)/rows.length;
+let out='';
+const ticks=narrow?[0,700,1400]:[0,200,400,600,800,1000,1200,1400];
+ticks.forEach(t=>{out+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" stroke="var(--rule)"/><text x="${x(t)}" y="${H-B+20}" font-size="13" fill="var(--mute)" text-anchor="${t===0?'start':t===max?'end':'middle'}">${fmt(t)}${t===max?'회':''}</text>`});
+rows.forEach((r,i)=>{
+const y0=T+band*i,cy=y0+band*0.62;
+let s=7+i*13;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+out+=`<text x="${L}" y="${y0+14}" font-size="14" font-weight="700" fill="var(--ink)">${narrow?r.short:r.name} · ${r.d.length}개</text>`;
+r.d.forEach(v=>{out+=`<circle cx="${x(v)}" cy="${cy+(rnd()-.5)*band*0.34}" r="${narrow?4.5:5.5}" fill="${r.c}" fill-opacity=".72"><title>${fmt(v)}회</title></circle>`});
+const mx=x(r.m),hh=band*0.26;
+out+=`<line x1="${mx}" x2="${mx}" y1="${cy-hh}" y2="${cy+hh}" stroke="${i===0?'#e0a800':'var(--ink)'}" stroke-width="4" stroke-linecap="round"/>`;
+const right=mx>W*0.6;
+out+=`<text x="${mx+(right?-10:10)}" y="${cy-hh-6}" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="${right?'end':'start'}">중앙값 ${fmt(r.m)}회</text>`;
+});
+svg.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+document.getElementById('ratio').textContent='약 '+Math.round(rows[0].m/rows[1].m)+'배';
+}
+</script>
+</body>
+</html>
